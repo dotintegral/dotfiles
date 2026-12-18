@@ -22,3 +22,8 @@ desc = "Copy the file (paste as attachment)"
 on = ["t", "c"]
 run = "close"
 desc = "Close the current tab"
+
+[[mgr.prepend_keymap]]
+on = ["g", "b"]
+run = "plugin bookmarks"
+desc = "Pick a bookmark"
