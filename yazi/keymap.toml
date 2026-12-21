@@ -24,6 +24,6 @@ run = "close"
 desc = "Close the current tab"
 
 [[mgr.prepend_keymap]]
-on = ["g", "b"]
+on = "b"
 run = "plugin bookmarks"
 desc = "Pick a bookmark"

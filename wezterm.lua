@@ -87,7 +87,35 @@ config.font_rules = {
 	},
 }
 
+local function runs(info, name)
+	if not info then
+		return false
+	end
+	if (info.executable or ""):find(name) then
+		return true
+	end
+	for _, child in pairs(info.children or {}) do
+		if runs(child, name) then
+			return true
+		end
+	end
+	return false
+end
+
+local function newline_in_claude(window, pane)
+	local info = pane:get_foreground_process_info()
+	if runs(info, "claude") then
+		window:perform_action(wezterm.action.SendString("\x1b\r"), pane)
+	elseif runs(info, "tmux") then
+		window:perform_action(wezterm.action.SendString("\x1b[13;5u"), pane)
+	else
+		window:perform_action(wezterm.action.SendKey({ key = "Enter" }), pane)
+	end
+end
+
 config.keys = {
+	{ key = "Enter", mods = "CTRL", action = wezterm.action_callback(newline_in_claude) },
+	{ key = "Enter", mods = "CMD", action = wezterm.action_callback(newline_in_claude) },
 	{
 		key = "r",
 		mods = "CMD|SHIFT",
